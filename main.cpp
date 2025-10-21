@@ -20,6 +20,10 @@ struct AVLNode{
   }
 };
 
+int height(AVLNode* n){
+  return n ? height(n->left) - height(n->right) : 0;
+}
+
 AVLNode* deleteNode(AVLNode* node, int key) {
    if (!node) {
       return node;
