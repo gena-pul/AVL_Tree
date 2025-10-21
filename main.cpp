@@ -25,8 +25,7 @@ int height(AVLNode* n){
 }
 
 int getBalance(AVLNode* n) {
-  return n ? height(n->left) - height)n->right) : 0;
-
+  return n ? height(n->left) - height(n->right) : 0;
 }
 
 void updateHeight(AVLNode* n) {
@@ -65,7 +64,7 @@ AVLNode* insert(AVLNode* node, int key) {
 	return new AVLNode(key);
       }
 
-    if (key < node->left){
+    if (key < node->key){
 	node->left = insert(node->left, key);
      } else if (key > node->key) {
 	 node->right = insert(node->right, key);
@@ -114,10 +113,10 @@ AVLNode* deleteNode(AVLNode* node, int key) {
       node->right = deleteNode (node->right, key);
   } else {
       if (!node->left || node->right) {
-	 AVLNode* temp = node->left ? node->right;
+	 AVLNode* temp = node->left ? node->left : node->right;
 	 if (!temp) {
 	    temp = node;
-	    node = null;
+	    node = NULL;
          } else {
 	    *node = *temp; 
 	}
@@ -192,7 +191,7 @@ void levelorder(AVLNode* root) {
 
     while (!q.empty()) {
         AVLNode* current = q.front();
-	q.pop;
+	q.pop();
 
 	cout << current->key << " ";
 
@@ -200,7 +199,7 @@ void levelorder(AVLNode* root) {
 	   q.push(current->left);
 	}
 	if (current->right) {
-	   q.push(current->right)'
+	   q.push(current->right);
 	}
     }
 }
@@ -242,4 +241,33 @@ void displayLevelorder(AVLNode* root) {
    cout << endl;
 }
 
+int main() {
+   AVLNode* root = NULL;
 
+   root = insert(root, 10);
+   root = insert(root, 20);
+   root = insert(root, 30);
+   root = insert(root, 40);
+   root = insert(root, 50);
+   root = insert(root, 25);
+
+   cout << "After insertions: " << endl;
+   displayInorder(root);
+   displayPreorder(root);
+   displayPostorder(root);
+   displayLevelorder(root);
+   cout << "Height: " << height(root) << endl;
+
+   cout << "\nSearch 25: " << (search(root, 25) ? "Found" : "Not Found") << endl;
+   cout << "Search 35: " << (search(root, 35) ? "Found" : "Not Found") << endl;
+
+   root = deleteNode(root, 40);
+   cout << "\nAfter deleteing 40: " << endl;
+   displayInorder(root);
+   displayPreorder(root);
+   displayPostorder(root);
+   displayLevelorder(root);
+   cout << "Height: " << height(root) << endl;
+
+   return 0;
+}
