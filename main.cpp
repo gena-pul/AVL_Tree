@@ -34,6 +34,26 @@ void updateHeight(AVLNode* n) {
       n->height = 1 + max(height(n->left), height(n->right));
    }
 }
+AVLNode* rotateRight(AVLNode* y) {
+     AVLNode* x = y->left;
+     AVLNode* T2 = x->right;
+
+     x->right = y;
+     y->left = T2;
+
+     updateHeight(y);
+     updateHeight(x);
+
+     return x;
+}
+
+AVLNode* minValueNode(AVLNode* node) {
+    AVLNode* current = node;
+    while (current->left) {
+       current = current->left;
+    }
+    return current;
+}
 
 AVLNode* deleteNode(AVLNode* node, int key) {
    if (!node) {
