@@ -1,0 +1,158 @@
+#include <iostream>
+#include <queue>
+using namespace std;
+
+struct AVLNode{
+   int key;
+   int height;
+   AVLNode* left;
+   AVLNode* right;
+
+   AVLNode(int k){
+   key = k;
+   height = 1;
+   left = nullptr;
+   right = nullptr;
+  }
+};
+
+AVLNode* deleteNode(AVLNode* node, int key) {
+   if (!node) {
+      return node;
+   }
+
+  if (key < node->key) {
+      node->left = deleteNode (node->left, key);
+  } else if (key > node->key) {
+      node->right = deleteNode (node->right, key);
+  } else {
+      if (!node->left || node->right) {
+	 AVLNode* temp = node->left ? node->right;
+	 if (!temp) {
+	    temp = node;
+	    node = null;
+         } else {
+	    *node = *temp; 
+	}
+	delete temp;
+      } else {
+	AVLNode* temp = minValueNode(node->right);
+	node->key = temp->key;
+	node->right = deleteNode(node->right, temp->key);
+      }
+  }
+
+  if (!node) {
+     return node;
+    }
+
+  updateHeight(node);
+
+  int balance = getBalance(node);
+
+  if (balance > 1 && getBalance(node->left) >= 0) {
+     return rotateRight(node);
+   }
+
+  if (balance > 1 && getBalance(node->left) < 0) {
+     node->left = rotateLeft(node->left);
+     return rotateRight(node);
+   }
+
+  if (balance < -1 && getBalance(node->right) <= 0) {
+     return rotateLeft(node);
+   }
+
+  if (balance < -1 && getBalance(node->right) > 0) {
+     node->right = rotateRight(node->right);
+     return rotateLeft(node);
+   }
+
+   return node;
+}
+
+void inorder(AVLNode* node) {
+   if (node) {
+       inorder(node->left);
+       cout << "Inorder: " << " ";
+       inorder(node->right);
+    }
+}
+
+void preorder(AVLNode* node) {
+   if (node) {
+       cout << node->key << " ";
+       preorder(node->left);
+       preorder(node->right);
+    }
+}
+
+void postorder(AVLNode* node) {
+   if (node) {
+       postorder(node->left);
+       postorder(node->right);
+       cout << node->key << " ";
+   }
+}
+
+void levelorder(AVLNode* root) {
+   if (!root) {
+      return;
+    }
+
+    queue<AVLNode*> q;
+    q.push(root);
+
+    while (!q.empty()) {
+        AVLNode* current = q.front();
+	q.pop;
+
+	cout << current->key << " ";
+
+	if (current->left) {
+	   q.push(current->left);
+	}
+	if (current->right) {
+	   q.push(current->right)'
+	}
+    }
+}
+
+bool search(AVLNode* node, int key) {
+   if (!node) {
+      return false;
+   }
+   if (key == node->key) {
+      return true;
+   }
+   if (key < node->key) {
+      return search(node->left, key);
+   }
+   return search(node->right, key);
+}
+
+void displayInorder(AVLNode* root) {
+   cout << "Inorder: ";
+   inorder(root);
+   cout << endl;
+}
+
+void displayPreorder(AVLNode* root) {
+   cout << "Preorder: ";
+   preorder(root);
+   cout << endl;
+}
+
+void displayPostorder(AVLNode* root) {
+   cout << "Postorder: ";
+   postorder(root);
+   cout << endl;
+}
+
+void displayLevelorder(AVLNode* root) {
+   cout << "Level-order: ";
+   levelorder(root);
+   cout << endl;
+}
+
+
