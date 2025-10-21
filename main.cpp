@@ -21,7 +21,12 @@ struct AVLNode{
 };
 
 int height(AVLNode* n){
-  return n ? height(n->left) - height(n->right) : 0;
+  return n ? n->height : 0;
+}
+
+int getBalance(AVLNode* n) {
+  return n ? height(n->left) - height)n->right) : 0;
+
 }
 
 AVLNode* deleteNode(AVLNode* node, int key) {
