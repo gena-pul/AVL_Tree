@@ -29,6 +29,12 @@ int getBalance(AVLNode* n) {
 
 }
 
+void updateHeight(AVLNode* n) {
+   if (n) {
+      n->height = 1 + max(height(n->left), height(n->right));
+   }
+}
+
 AVLNode* deleteNode(AVLNode* node, int key) {
    if (!node) {
       return node;
