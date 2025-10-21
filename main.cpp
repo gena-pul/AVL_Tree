@@ -47,6 +47,19 @@ AVLNode* rotateRight(AVLNode* y) {
      return x;
 }
 
+AVLNode* rotateLeft(AVLNode* x) {
+     AVLNode* y = x->right;
+     AVLNode* T2 = y->left;
+
+    y->left = x;
+    x->right = T2;
+
+    updateHeight(y);
+    updateHeight(x);
+
+    return y;
+}
+
 AVLNode* minValueNode(AVLNode* node) {
     AVLNode* current = node;
     while (current->left) {
